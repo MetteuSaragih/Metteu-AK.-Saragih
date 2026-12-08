@@ -164,8 +164,10 @@ ul,ol{margin:0;padding:0}
 .ph span{font-size:13px;opacity:.75}
 .spot .kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
-.chip.live{background:#DDF7EC;color:#0E7A50}
-.chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#16B57A}
+.chip.pre{background:#FFF1D6;color:#8A4B00}
+.chip.pre::before{content:"";width:7px;height:7px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.22)}
+.soon{position:absolute;top:12px;right:12px;z-index:3;background:#16204A;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 11px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(22,32,74,.6)}
+.spot .spot-title{font-size:clamp(34px,4vw,50px);font-weight:800;letter-spacing:-.045em}
 .spot h2{font-size:clamp(34px,4vw,50px);font-weight:800;letter-spacing:-.045em}
 .spot .one{margin-top:12px;color:var(--muted);font-size:16.5px}
 .spot-left .browser{margin-top:24px}
@@ -586,11 +588,11 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="avail"><i aria-hidden="true"></i>Open to internships, available 2026</span>
+        <span class="avail"><i aria-hidden="true"></i>Open to internship opportunities</span>
         <h1>I build products that real people use, and make the numbers work.</h1>
-        <p class="lead">I’m Metteu, an Information Systems student at Universitas Brawijaya. One funded startup that’s live today, <b>Ruang Titip</b>. One national first-place design, <b>Eduvia</b>. I work from user research to financial model to final screen.</p>
+        <p class="lead">I’m Metteu, an Information Systems student at Universitas Brawijaya. I co-founded <b>Ruang Titip</b>, a funded startup preparing to launch in 2027, and designed <b>Eduvia</b>, which won first place in a national UI/UX competition. I work from user research to financial model to final screen.</p>
         <div class="hero-cta">
-          <a class="btn" href="https://ruangtitip.id" target="_blank" rel="noopener">See my live product<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="https://ruangtitip.id" target="_blank" rel="noopener">See Ruang Titip<svg class="ico"><use href="#i-arrow"/></svg></a>
           <a class="btn line" href="#work">All projects</a>
           <!-- Put your CV link in href, e.g. href="cv-metteu.pdf" -->
           <a class="btn line" href="https://canva.link/jrcck8t0pwypd34" target="_blank" rel="noopener"><svg class="ico"><use href="#i-down"/></svg>View CV</a>
@@ -618,25 +620,26 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
 
   <section class="sec" id="featured">
     <div class="wrap">
-      <div class="sec-head"><h2>Featured: a startup I co-founded</h2><p>Live, funded, and built from my own research. Here’s how it went from survey to launch.</p></div>
+      <div class="sec-head"><h2>Featured: a startup I co-founded</h2><p>Funded, built on my own research, and preparing to launch in 2027. Here is how it went from a survey to a launch-ready product.</p></div>
       <div class="spot">
         <div class="spot-left">
-          <div class="kicker"><span class="chip live">Live now</span><span class="chip">Funded, Launchpad FILKOM UB 2026</span></div>
-          <h2>Ruang Titip</h2>
+          <div class="kicker"><span class="chip pre">Pre-launch · Funded</span><span class="chip">Launchpad FILKOM UB 2026</span></div>
+          <h3 class="spot-title">Ruang Titip</h3>
           <p class="one">Storage for out-of-town students, so they stop paying full rent for empty rooms during internships and semester breaks.</p>
           <div class="browser">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">ruangtitip.id</span></div>
           <div class="screen" id="spotMedia">
-            <!-- Live-site recreation. To use a real recording instead, add images/ruangtitip.mp4 or images/ruangtitip.png -->
-            <div class="rt" aria-label="Preview of the ruangtitip.id website">
+            <span class="soon" aria-hidden="true">Coming soon · 2027</span>
+            <!-- Recreation of the ruangtitip.id design. Ruang Titip is pre-launch: do not add user or item counts here. -->
+            <div class="rt" role="img" aria-label="Preview of the ruangtitip.id website design, marked coming soon">
               <div class="rt-track">
                 <section class="rt-p rt-hero">
                   <div class="rt-nav"><b><span class="rt-logo"></span>RuTip</b><span>Keunggulan</span><span>Cara kerja</span><span>Harga</span><span>FAQ</span><i>Ke dashboard</i></div>
                   <div class="rt-center">
                     <small class="rt-pill"><em>Malang</em>Penitipan barang khusus mahasiswa</small>
                     <h4>Kamarnya kosong.<br><em>Tagihannya enggak.</em></h4>
-                    <div class="rt-btns"><i>Titip barang sekarang</i><u>Lihat cara kerja</u></div>
-                    <div class="rt-stats"><div><b>150+</b> penitip aktif</div><div><b>500+</b> barang tersimpan</div><div><b>Rp5.000</b> per hari</div></div>
+                    <div class="rt-btns"><i>Segera hadir</i><u>Lihat cara kerja</u></div>
+                    <div class="rt-stats"><div>Mulai <b>Rp5.000</b> per barang per hari</div></div>
                   </div>
                   <svg class="rt-scene" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g class="rt-far"><rect x="0" y="68" width="44" height="72" fill="#33716A"/><rect x="8" y="78" width="6" height="7" fill="#4C8E84"/><rect x="22" y="78" width="6" height="7" fill="#4C8E84"/><rect x="8" y="96" width="6" height="7" fill="#4C8E84"/><rect x="22" y="96" width="6" height="7" fill="#4C8E84"/><rect x="8" y="114" width="6" height="7" fill="#4C8E84"/><rect x="48" y="68" width="52" height="72" fill="#33716A"/><rect x="84" y="78" width="6" height="7" fill="#4C8E84"/><rect x="70" y="96" width="6" height="7" fill="#4C8E84"/><rect x="56" y="114" width="6" height="7" fill="#4C8E84"/><rect x="70" y="114" width="6" height="7" fill="#4C8E84"/><rect x="84" y="114" width="6" height="7" fill="#4C8E84"/><rect x="56" y="132" width="6" height="7" fill="#4C8E84"/><rect x="108" y="40" width="34" height="100" fill="#33716A"/><rect x="116" y="50" width="6" height="7" fill="#4C8E84"/><rect x="130" y="50" width="6" height="7" fill="#4C8E84"/><rect x="116" y="68" width="6" height="7" fill="#4C8E84"/><rect x="130" y="68" width="6" height="7" fill="#4C8E84"/><rect x="116" y="86" width="6" height="7" fill="#4C8E84"/><rect x="130" y="122" width="6" height="7" fill="#4C8E84"/><rect x="150" y="40" width="52" height="100" fill="#33716A"/><rect x="158" y="50" width="6" height="7" fill="#4C8E84"/><rect x="172" y="50" width="6" height="7" fill="#4C8E84"/><rect x="186" y="50" width="6" height="7" fill="#4C8E84"/><rect x="158" y="68" width="6" height="7" fill="#4C8E84"/><rect x="172" y="68" width="6" height="7" fill="#4C8E84"/><rect x="186" y="68" width="6" height="7" fill="#4C8E84"/><rect x="172" y="86" width="6" height="7" fill="#4C8E84"/><rect x="186" y="86" width="6" height="7" fill="#4C8E84"/><rect x="172" y="104" width="6" height="7" fill="#4C8E84"/><rect x="172" y="122" width="6" height="7" fill="#4C8E84"/><rect x="206" y="80" width="60" height="60" fill="#33716A"/><rect x="228" y="90" width="6" height="7" fill="#4C8E84"/><rect x="242" y="90" width="6" height="7" fill="#4C8E84"/><rect x="214" y="108" width="6" height="7" fill="#4C8E84"/><rect x="214" y="126" width="6" height="7" fill="#4C8E84"/><rect x="228" y="126" width="6" height="7" fill="#4C8E84"/><rect x="278" y="68" width="44" height="72" fill="#33716A"/><rect x="286" y="96" width="6" height="7" fill="#4C8E84"/><rect x="300" y="96" width="6" height="7" fill="#4C8E84"/><rect x="286" y="114" width="6" height="7" fill="#4C8E84"/><rect x="300" y="114" width="6" height="7" fill="#4C8E84"/><rect x="286" y="132" width="6" height="7" fill="#4C8E84"/><rect x="330" y="94" width="52" height="46" fill="#33716A"/><rect x="338" y="104" width="6" height="7" fill="#4C8E84"/><rect x="352" y="104" width="6" height="7" fill="#4C8E84"/><rect x="366" y="104" width="6" height="7" fill="#4C8E84"/><rect x="394" y="68" width="34" height="72" fill="#33716A"/><rect x="402" y="96" width="6" height="7" fill="#4C8E84"/><rect x="416" y="96" width="6" height="7" fill="#4C8E84"/><rect x="416" y="114" width="6" height="7" fill="#4C8E84"/><rect x="416" y="132" width="6" height="7" fill="#4C8E84"/><rect x="436" y="68" width="44" height="72" fill="#33716A"/><rect x="458" y="78" width="6" height="7" fill="#4C8E84"/><rect x="444" y="96" width="6" height="7" fill="#4C8E84"/><rect x="458" y="96" width="6" height="7" fill="#4C8E84"/><rect x="458" y="114" width="6" height="7" fill="#4C8E84"/><rect x="444" y="132" width="6" height="7" fill="#4C8E84"/><rect x="458" y="132" width="6" height="7" fill="#4C8E84"/><rect x="484" y="40" width="44" height="100" fill="#33716A"/><rect x="506" y="50" width="6" height="7" fill="#4C8E84"/><rect x="492" y="68" width="6" height="7" fill="#4C8E84"/><rect x="506" y="68" width="6" height="7" fill="#4C8E84"/><rect x="492" y="86" width="6" height="7" fill="#4C8E84"/><rect x="492" y="104" width="6" height="7" fill="#4C8E84"/><rect x="506" y="104" width="6" height="7" fill="#4C8E84"/><rect x="506" y="122" width="6" height="7" fill="#4C8E84"/><rect x="532" y="80" width="60" height="60" fill="#33716A"/><rect x="540" y="90" width="6" height="7" fill="#4C8E84"/><rect x="554" y="90" width="6" height="7" fill="#4C8E84"/><rect x="568" y="90" width="6" height="7" fill="#4C8E84"/><rect x="540" y="108" width="6" height="7" fill="#4C8E84"/><rect x="554" y="108" width="6" height="7" fill="#4C8E84"/><rect x="554" y="126" width="6" height="7" fill="#4C8E84"/><rect x="568" y="126" width="6" height="7" fill="#4C8E84"/><rect x="600" y="80" width="52" height="60" fill="#33716A"/><rect x="608" y="90" width="6" height="7" fill="#4C8E84"/><rect x="636" y="90" width="6" height="7" fill="#4C8E84"/><rect x="608" y="108" width="6" height="7" fill="#4C8E84"/><rect x="622" y="108" width="6" height="7" fill="#4C8E84"/><rect x="608" y="126" width="6" height="7" fill="#4C8E84"/><rect x="622" y="126" width="6" height="7" fill="#4C8E84"/><rect x="664" y="52" width="34" height="88" fill="#33716A"/><rect x="672" y="62" width="6" height="7" fill="#4C8E84"/><rect x="686" y="62" width="6" height="7" fill="#4C8E84"/><rect x="686" y="98" width="6" height="7" fill="#4C8E84"/><rect x="672" y="116" width="6" height="7" fill="#4C8E84"/><rect x="686" y="116" width="6" height="7" fill="#4C8E84"/><rect x="686" y="134" width="6" height="7" fill="#4C8E84"/><rect x="706" y="68" width="44" height="72" fill="#33716A"/><rect x="714" y="78" width="6" height="7" fill="#4C8E84"/><rect x="728" y="78" width="6" height="7" fill="#4C8E84"/><rect x="714" y="96" width="6" height="7" fill="#4C8E84"/><rect x="714" y="114" width="6" height="7" fill="#4C8E84"/><rect x="714" y="132" width="6" height="7" fill="#4C8E84"/><rect x="728" y="132" width="6" height="7" fill="#4C8E84"/><rect x="762" y="68" width="44" height="72" fill="#33716A"/><rect x="784" y="78" width="6" height="7" fill="#4C8E84"/><rect x="770" y="96" width="6" height="7" fill="#4C8E84"/><rect x="784" y="132" width="6" height="7" fill="#4C8E84"/><rect x="810" y="80" width="44" height="60" fill="#33716A"/><rect x="818" y="90" width="6" height="7" fill="#4C8E84"/><rect x="818" y="108" width="6" height="7" fill="#4C8E84"/><rect x="866" y="80" width="34" height="60" fill="#33716A"/><rect x="874" y="90" width="6" height="7" fill="#4C8E84"/><rect x="908" y="94" width="34" height="46" fill="#33716A"/><rect x="916" y="104" width="6" height="7" fill="#4C8E84"/><rect x="916" y="122" width="6" height="7" fill="#4C8E84"/><rect x="954" y="94" width="44" height="46" fill="#33716A"/><rect x="962" y="104" width="6" height="7" fill="#4C8E84"/><rect x="962" y="122" width="6" height="7" fill="#4C8E84"/><rect x="976" y="122" width="6" height="7" fill="#4C8E84"/><rect x="1006" y="94" width="34" height="46" fill="#33716A"/><rect x="1028" y="104" width="6" height="7" fill="#4C8E84"/><rect x="1014" y="122" width="6" height="7" fill="#4C8E84"/><rect x="1048" y="52" width="44" height="88" fill="#33716A"/><rect x="1070" y="62" width="6" height="7" fill="#4C8E84"/><rect x="1056" y="80" width="6" height="7" fill="#4C8E84"/><rect x="1070" y="98" width="6" height="7" fill="#4C8E84"/><rect x="1070" y="116" width="6" height="7" fill="#4C8E84"/><rect x="1070" y="134" width="6" height="7" fill="#4C8E84"/><rect x="1104" y="68" width="44" height="72" fill="#33716A"/><rect x="1126" y="78" width="6" height="7" fill="#4C8E84"/><rect x="1112" y="96" width="6" height="7" fill="#4C8E84"/><rect x="1112" y="114" width="6" height="7" fill="#4C8E84"/><rect x="1126" y="114" width="6" height="7" fill="#4C8E84"/><rect x="1126" y="132" width="6" height="7" fill="#4C8E84"/><rect x="1156" y="40" width="52" height="100" fill="#33716A"/><rect x="1178" y="50" width="6" height="7" fill="#4C8E84"/><rect x="1192" y="50" width="6" height="7" fill="#4C8E84"/><rect x="1178" y="68" width="6" height="7" fill="#4C8E84"/><rect x="1192" y="68" width="6" height="7" fill="#4C8E84"/><rect x="1192" y="86" width="6" height="7" fill="#4C8E84"/><rect x="1164" y="104" width="6" height="7" fill="#4C8E84"/><rect x="1178" y="104" width="6" height="7" fill="#4C8E84"/><rect x="1192" y="104" width="6" height="7" fill="#4C8E84"/><rect x="1164" y="122" width="6" height="7" fill="#4C8E84"/><rect x="1178" y="122" width="6" height="7" fill="#4C8E84"/></g>
@@ -661,7 +664,6 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
  <circle cx="362" cy="104" r="3.4" fill="#FDF3C9" stroke="#1E3B36" stroke-width="1.6"/>
  <g transform="translate(274 128)"><circle r="12.5" fill="#1E3B36"/><circle r="7" fill="#F3F6F2"/><g class="spin"><path d="M-7 0H7M0 -7V7M-5 -5L5 5M-5 5L5 -5" stroke="#1E3B36" stroke-width="1.4"/></g><circle r="2.2" fill="#F6C64B"/></g><g transform="translate(352 128)"><circle r="12.5" fill="#1E3B36"/><circle r="7" fill="#F3F6F2"/><g class="spin"><path d="M-7 0H7M0 -7V7M-5 -5L5 5M-5 5L5 -5" stroke="#1E3B36" stroke-width="1.4"/></g><circle r="2.2" fill="#F6C64B"/></g>
 </g>
-<g transform="translate(-4 24)"><g class="rt-bubble"><path d="M372 26h66a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-50l-9 8 1-8h-8a6 6 0 0 1-6-6v-16a6 6 0 0 1 6-6z" fill="#fff" stroke="#1E3B36" stroke-width="2"/><text x="405" y="44" font-size="10" font-weight="800" fill="#1E3B36" text-anchor="middle">Otw gudang!</text></g></g>
 </svg>
                 </section>
                 <section class="rt-p">
@@ -692,10 +694,10 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
         </div>
         <div>
           <ol class="steps">
-            <li><div><b>Research</b><span>30-respondent survey and 10 interviews. 93.5% were paying for rooms they didn’t use.</span></div></li>
-            <li><div><b>Business model</b><span>Box-based pricing from Rp1,000 a day, plus a 5-year projection with break-even.</span></div></li>
-            <li><div><b>MVP</b><span>Specified the customer app and admin dashboard, mapped every process in BPMN.</span></div></li>
-            <li><div><b>Launch</b><span>Led a team of 3 through incubation. Site is live and a storage hub is secured.</span></div></li>
+            <li><div><b>Research</b><span>Surveyed 30 students and interviewed 10. 93.5% were paying rent for rooms they left empty.</span></div></li>
+            <li><div><b>Business model</b><span>Per-item pricing from Rp5,000 a day, with a five-year projection and break-even analysis.</span></div></li>
+            <li><div><b>MVP</b><span>Specified the customer app and the admin dashboard, and mapped every process in BPMN.</span></div></li>
+            <li><div><b>Pre-launch</b><span>Led a team of three into a funded incubation program. The website is online, a storage hub is secured, and launch is planned for 2027.</span></div></li>
           </ol>
           <div class="spot-cta">
             <a class="btn" href="https://ruangtitip.id" target="_blank" rel="noopener">Visit ruangtitip.id<svg class="ico"><use href="#i-arrow"/></svg></a>
@@ -717,14 +719,14 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
           </div>
         </div>
         <div class="about-text">
-          <p>At Ruang Titip I started with a 30-person survey and ten interviews, wrote the pricing and a five-year projection, specified the MVP, and led a three-person team into a funded incubation program. Today the site is live and a storage hub is secured.</p>
+          <p>At Ruang Titip I started with a 30-person survey and ten interviews, wrote the pricing and a five-year projection, specified the MVP, and led a three-person team into a funded incubation program. The website is online, a storage hub is secured, and we are preparing to launch in 2027.</p>
           <p>Eduvia pulled me the other way. Designing for blind, deaf, motor-impaired and dyslexic learners forced me to listen before drawing a single screen, and that habit won first place nationally.</p>
           <p>Between those, I wrote business plans on textile waste and coffee-husk biochar, and handled event budgets above Rp300 million. Information Systems gives me the process and data view underneath, so what I design can be built and measured. I know that view well enough to teach it: in 2026 I ran the Business Process Modeling lab for 42 students, from the Bizagi basics to the final exam I wrote myself.</p>
         </div>
       </div>
       <ul class="bring" aria-label="Roles I’m applying for">
         <li><span class="ib num">01</span><b>Business Analyst</b><span>BPMN taught to 42 students, plus market sizing and financial models</span></li>
-        <li><span class="ib num">02</span><b>Product Manager</b><span>Took a startup from research to launch</span></li>
+        <li><span class="ib num">02</span><b>Product Manager</b><span>Took a startup from research to a funded, launch-ready product</span></li>
         <li><span class="ib num">03</span><b>Product Designer</b><span>Design decisions backed by business logic</span></li>
         <li><span class="ib num">04</span><b>UI/UX Designer</b><span>50+ Figma screens, WCAG 2.1 AA</span></li>
       </ul>
@@ -826,13 +828,13 @@ const projects = [
         {
           id: 'ruang-titip',
           title: 'Ruang Titip',
-          badge: 'Funded startup',
+          badge: 'Funded · Pre-launch',
           cat: 'Product and business',
           color: 'orange',
           img: '',
           tags: ['Startup', 'User research', 'Web platform', 'Business model'],
           short:
-            'A storage service for out-of-town students at Universitas Brawijaya, who keep paying for empty boarding rooms during internships, KKN and semester breaks. I co-founded it and led it through the Launchpad FILKOM 2026 incubation program, from user research to a live web platform.',
+            'A storage service for out-of-town students at Universitas Brawijaya who keep paying for empty boarding rooms during internships, community service (KKN) and semester breaks. I co-founded it and led it through the Launchpad FILKOM UB 2026 incubation program, from user research to a launch-ready web platform. Launch is planned for 2027.',
           role: 'Co-founder, CEO & CTO',
           team: '3 people',
           tools: 'BPMN, Midtrans, Biteship, Google OAuth',
@@ -840,21 +842,21 @@ const projects = [
             'In our survey of 30 out-of-town UB students, 93.5% keep paying full rent of Rp800,000 to Rp1.8 million a month for rooms they leave empty for one to six months, only to keep their belongings safe. They also worry about damp, pests and theft, and most have no vehicle to move their things.',
           contribution: [
             'Ran user research with the team: a 30-respondent survey and 10 in-depth interviews, turned into a persona and journey maps',
-            'Defined the business model, box-based pricing from Rp1,000 a day, and a 5-year financial projection with break-even analysis',
+            'Defined the business model, per-item pricing from Rp5,000 a day, and a five-year financial projection with break-even analysis',
             'Specified the MVP for both the customer app and the admin dashboard, and mapped the business processes in BPMN',
-            'Led the 3-person founding team through the incubation program and its reporting',
+            'Led the three-person founding team through the incubation program and its reporting',
           ],
           features: [
-            'Storage booking by box size and duration, with a live cost and savings calculator',
+            'Storage booking by box size and duration, with a real-time cost and savings calculator',
             'Three pickup options: RUTIP packing and pickup, instant courier via Biteship, or self drop-off',
             'Sealed-box photos uploaded by admins as proof of condition',
             'QRIS and virtual account payments via Midtrans, with Google sign-in',
             'Packing supplies shop, preloved marketplace, and forwarding to other cities',
           ],
           challenge:
-            'Trust was the biggest barrier: students hesitate to hand their belongings to a new service. Instead of asking users to declare every item, we built trust into the product with a fixed-cap protection agreed at checkout, mandatory sealed-box photos, and live order status tracking.',
+            'Trust was the biggest barrier: students hesitate to hand their belongings to a new service. Instead of asking users to declare every item, we built trust into the product with a fixed-cap protection agreed at checkout, mandatory sealed-box photos, and real-time order status tracking.',
           impact:
-            'Selected for and funded by Launchpad FILKOM UB 2026 (Rp7 million first tranche). The website is live at ruangtitip.id and a storage hub in Sumbersari is secured for August 2026 to August 2027. Year-one target: 150 active users, with break-even at 61.',
+            'Selected for and funded by Launchpad FILKOM UB 2026 (Rp7 million first tranche). Current status: pre-launch, with launch planned for 2027. The website is online at ruangtitip.id, and a storage hub in Sumbersari is secured for August 2026 to August 2027. Projected year-one target: 150 active users, with break-even at 61 users. Next milestone: launch and validate that target with real customers.',
           links: [{ label: 'Visit ruangtitip.id', href: 'https://ruangtitip.id' }],
           year: 2026,
           cert: '',
@@ -1183,7 +1185,7 @@ const main = $('#top'), navEl = $('#nav'), page = $('#page');
 let savedY = 0, cameFromSite = false;
 
 const detailStats = {
-  'ruang-titip': [['30', 'students surveyed'], ['10', 'in-depth interviews'], ['Rp1,000', 'per box, per day'], ['61', 'users to break even']],
+  'ruang-titip': [['30', 'students surveyed'], ['10', 'in-depth interviews'], ['Rp5,000', 'per item, per day'], ['61', 'users to break even (projected)']],
   eduvia: [['50+', 'high-fidelity screens'], ['4', 'accessibility modes'], ['4.5:1', 'minimum color contrast'], ['863K', 'learners with visual impairments']],
   rekain: [['25%', 'projected IRR'], ['128%', 'projected ROI'], ['3.8 yrs', 'payback period'], ['3', 'user roles in one app']],
   circufarm: [['Rp136M', 'projected NPV'], ['4.17 yrs', 'payback period'], ['394,800 t', 'coffee husk a year'], ['20–30%', 'cheaper than imports']],
