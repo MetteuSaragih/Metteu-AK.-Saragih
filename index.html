@@ -696,6 +696,23 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .cs-gal[style="--cols:1"]>.cs-fig.crop:not(.narrow){width:min(100%,760px);justify-self:center}
 .d-cover .fig-btn img.ok{max-height:640px;object-fit:cover;object-position:top}
 .cs-fig.narrow figcaption{text-align:center}
+/* Projects: two-column grid of compact cards */
+.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.proj{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.proj:nth-child(even) .cover{order:0}
+.proj .cover{min-height:240px;padding:28px;gap:20px}
+.proj .cover h3{font-size:clamp(28px,2.8vw,38px)}
+.proj .metric{padding-top:14px}
+.proj .metric strong{font-size:clamp(22px,2.2vw,28px)}
+.proj .metric span{font-size:13px}
+.proj .pbody{padding:24px 28px 28px;gap:16px}
+.proj .pbody .sum{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.proj .meta{font-size:14px}
+.proj .tags span{font-size:12.5px;padding:4px 10px}
+.proj:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:1.05fr 1fr;grid-template-rows:auto}
+.proj:last-child:nth-child(odd) .cover{min-height:300px}
+@media (max-width:760px){.projects{grid-template-columns:1fr;gap:20px}.proj:last-child:nth-child(odd){grid-template-columns:1fr}.proj .cover{min-height:210px;padding:24px}.proj .pbody{padding:22px 24px 24px}.proj:last-child:nth-child(odd) .cover{min-height:210px}}
+.proj .metric strong,.proj .badge{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1522,7 +1539,7 @@ $('#projects').innerHTML = projects.map((p, i) => {
     </div>
     <div class="pbody">
       <p class="sum">${fill(p.short)}</p>
-      <dl class="meta"><dt>Role</dt><dd>${fill(p.role)}</dd><dt>Team</dt><dd>${fill(p.team)}</dd><dt>Tools</dt><dd>${fill(p.tools)}</dd>${p.year ? `<dt>Year</dt><dd>${esc(p.year)}</dd>` : ''}</dl>
+      <dl class="meta"><dt>Role</dt><dd>${fill(p.role)}</dd><dt>Team</dt><dd>${fill(p.team)}</dd></dl>
       <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
       <button class="btn sm" data-case="${i}">Read the case study</button>
     </div>
