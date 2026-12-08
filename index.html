@@ -38,12 +38,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px)
 body{margin:0;background:var(--page);color:var(--ink);font:400 16.5px/1.65 var(--font);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--page)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(900px 520px at 85% -10%,rgba(124,140,255,.20),transparent 70%),
-    radial-gradient(700px 480px at -10% 30%,rgba(255,170,140,.16),transparent 70%),
-    linear-gradient(rgba(61,90,254,.07) 1px,transparent 1px) 0 0/56px 56px,
-    linear-gradient(90deg,rgba(61,90,254,.07) 1px,transparent 1px) 0 0/56px 56px;
-  -webkit-mask-image:linear-gradient(#000 0%,#000 55%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(#000 0%,#000 55%,rgba(0,0,0,.45) 100%)}
+  background:radial-gradient(circle at 1px 1px,rgba(22,32,74,.17) 1.1px,transparent 1.6px) 0 0/24px 24px;
+  -webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.75) 60%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.75) 60%,rgba(0,0,0,.45) 100%)}
 main,nav,footer{position:relative}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -713,6 +709,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .proj:last-child:nth-child(odd) .cover{min-height:300px}
 @media (max-width:760px){.projects{grid-template-columns:1fr;gap:20px}.proj:last-child:nth-child(odd){grid-template-columns:1fr}.proj .cover{min-height:210px;padding:24px}.proj .pbody{padding:22px 24px 24px}.proj:last-child:nth-child(odd) .cover{min-height:210px}}
 .proj .metric strong,.proj .badge{white-space:nowrap}
+/* Canvas details: ruler kickers and tinted bands */
+.ruler{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ruler b{color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.ruler i{display:block;width:112px;height:9px;border-bottom:1px solid #B9C3E3;background:repeating-linear-gradient(90deg,#B9C3E3 0 1px,transparent 1px 8px) left bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,#8E9BC8 0 1px,transparent 1px 40px) left bottom/100% 9px no-repeat}
+.sec.tint{margin-top:120px;padding:96px 0 104px;border-block:1px solid var(--line);background:radial-gradient(circle at 1px 1px,rgba(61,90,254,.16) 1.1px,transparent 1.6px) 0 0/24px 24px,color-mix(in srgb,var(--blue-soft) 45%,var(--page))}
+.sec.tint + .sec{padding-top:112px}
+@media (max-width:720px){.sec.tint{margin-top:88px;padding:72px 0 80px}.sec.tint + .sec{padding-top:80px}.ruler i{width:72px}}
 </style>
 </head>
 <body>
@@ -805,7 +808,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   <section class="sec" id="featured">
     <div class="wrap">
-      <div class="sec-head"><h2>Featured: a startup I co-founded</h2><p>Funded, built on my own research, and preparing to launch in 2027. Here is how it went from a survey to a launch-ready product.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>01</b>Featured<i aria-hidden="true"></i></span><h2>Featured: a startup I co-founded</h2></div><p>Funded, built on my own research, and preparing to launch in 2027. Here is how it went from a survey to a launch-ready product.</p></div>
       <div class="spot">
         <div class="spot-left">
           <div class="kicker"><span class="chip pre">Pre-launch · Funded</span><span class="chip">Launchpad FILKOM UB 2026</span></div>
@@ -894,14 +897,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head"><h2>More projects</h2><p>Live products and award-winning design and business cases. Open any of them for the full study.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>02</b>Work<i aria-hidden="true"></i></span><h2>More projects</h2></div><p>Live products and award-winning design and business cases. Open any of them for the full study.</p></div>
       <ul class="projects" id="projects"></ul>
     </div>
   </section>
 
-  <section class="sec" id="experience">
+  <section class="sec tint" id="experience">
     <div class="wrap">
-      <div class="sec-head"><h2>Experience</h2><p>Teaching process modeling to 42 students, campus leadership, and two committees where I was trusted with the money.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>03</b>Experience<i aria-hidden="true"></i></span><h2>Experience</h2></div><p>Teaching process modeling to 42 students, campus leadership, and two committees where I was trusted with the money.</p></div>
       <div class="xp">
         <div id="xpOrg"></div>
         <aside class="fin">
@@ -915,14 +918,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   <section class="sec" id="awards">
     <div class="wrap">
-      <div class="sec-head"><h2>Awards</h2><p>Design, business and research competitions, national and international.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>04</b>Awards<i aria-hidden="true"></i></span><h2>Awards</h2></div><p>Design, business and research competitions, national and international.</p></div>
       <ul class="awards" id="awardList"></ul>
     </div>
   </section>
 
-  <section class="sec" id="skills">
+  <section class="sec tint" id="skills">
     <div class="wrap">
-      <div class="sec-head"><h2>Skills and tools</h2><p>Grouped by the kind of work they support.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>05</b>Skills<i aria-hidden="true"></i></span><h2>Skills and tools</h2></div><p>Grouped by the kind of work they support.</p></div>
       <div class="skills">
         <!-- Max six per group, each backed by a case study or role. Hidden to restore if needed:
              Business: Value Proposition Canvas, SWOT. Systems and tech: PHP. Leadership: Agile.
@@ -937,7 +940,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   <section class="sec" id="about">
     <div class="wrap">
-      <div class="sec-head"><h2>About me</h2><p>The person behind the projects.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>06</b>About<i aria-hidden="true"></i></span><h2>About me</h2></div><p>The person behind the projects.</p></div>
       <div class="about">
         <div>
           <p class="big">Most products fail for one of two reasons: <em>nobody wants them</em>, or <em>nobody can afford to keep them running</em>. I work on both.</p>
