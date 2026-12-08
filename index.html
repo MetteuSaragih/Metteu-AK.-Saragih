@@ -592,7 +592,7 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
 .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .cover.has-img{color:#fff}
 .cover.has-img .thumb{opacity:1}
-.cover.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,21,48,.35) 0%,rgba(15,21,48,0) 35%,rgba(15,21,48,.15) 55%,rgba(15,21,48,.85) 100%)}
+.cover.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ti) 62%,transparent) 0%,color-mix(in srgb,var(--ti) 82%,transparent) 45%,color-mix(in srgb,var(--ti) 95%,transparent) 100%)}
 .cover.has-img .metric{border-top-color:rgba(255,255,255,.6)}
 .metric strong{font-size:clamp(26px,2.8vw,34px)}
 .other{margin:8px 0 0 84px;padding:22px 24px;background:var(--bg);border:1px solid var(--line);border-radius:18px}
@@ -689,6 +689,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .us b{color:var(--acc,var(--blue))}
 .stories>li::before{background:var(--ts,var(--blue-soft));color:var(--ti,var(--blue))}
 .fig-btn:hover{border-color:var(--acc,var(--blue))}
+.cs-fig.narrow{width:min(100%,380px);justify-self:center;grid-column:1/-1;margin-inline:auto}
+.cs-fig.narrow figcaption{text-align:center}
 </style>
 </head>
 <body>
@@ -729,7 +731,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <div>
         <span class="avail"><i aria-hidden="true"></i>Open to internship opportunities</span>
         <h1>I build products that <span class="hl">real people use</span>, and make the <span class="hl hl-b">numbers work</span>.</h1>
-        <p class="lead">I’m Metteu, an Information Systems student at Universitas Brawijaya. I co-founded <b>Ruang Titip</b>, a funded startup preparing to launch in 2027, and designed <b>Eduvia</b>, which won first place in a national UI/UX competition. I work from user research to financial model to final screen.</p>
+        <p class="lead">I’m Metteu, an Information Systems student at Universitas Brawijaya. I co-founded <b>Ruang Titip</b>, a funded startup preparing to launch in 2027, and designed <b>Eduvia</b>, which won first place in a national UI/UX competition. I also built <b>CVPas</b>, a live AI tool for CVs and cover letters. I work from user research to financial model to final screen.</p>
         <div class="hero-cta">
           <a class="btn" href="https://ruangtitip.id" target="_blank" rel="noopener">See Ruang Titip<svg class="ico"><use href="#i-arrow"/></svg></a>
           <a class="btn line" href="#work">All projects</a>
@@ -870,7 +872,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head"><h2>More projects</h2><p>Design and business cases from national and international competitions. Open any of them for the full study.</p></div>
+      <div class="sec-head"><h2>More projects</h2><p>Live products and award-winning design and business cases. Open any of them for the full study.</p></div>
       <ul class="projects" id="projects"></ul>
     </div>
   </section>
@@ -1056,6 +1058,82 @@ const projects = [
           cert: '',
         },
         {
+          id: 'cvpas',
+          title: 'CVPas',
+          badge: 'Live product',
+          cat: 'AI product · Web app',
+          color: 'teal',
+          img: '',
+          tags: ['AI', 'Product', 'Privacy by design', 'Next.js'],
+          short:
+            'An AI CV builder for Indonesian students and fresh graduates. Users describe their experience in everyday language, and the AI turns it into an ATS-friendly CV without inventing experience, numbers or skills. I designed and built it on my own, from product decisions to the payment flow.',
+          /* CONFIRM (Metteu): role wording and whether to mention AI-assisted development */
+          role: 'Solo founder: product, UX and development',
+          team: 'Solo',
+          tools: 'Next.js, TypeScript, Supabase, Gemini API, React-PDF, Upstash Redis, Vercel',
+          problem:
+            'Students and fresh graduates often know what they did, but not how to write it for a CV. Online templates either look good but break ATS parsing, or AI tools "improve" the CV by adding skills and numbers the candidate cannot defend in an interview.',
+          contribution: [
+            'Defined a freemium model: the AI result and Pro template previews are free, and users pay only to download a Pro template without the watermark',
+            'Designed a five-step, mobile-first wizard with autosave, inline validation and a review screen to edit or rewrite each experience',
+            'Wrote the AI rules and a layered honesty check: structured JSON output validated with Zod, one repair attempt, and server-side removal of any experience the user did not enter',
+            'Kept personal data private: names and contact details are never sent to the AI, and CV content is stored only in the user’s browser',
+            'Built a QRIS payment flow with unique amounts, AI-assisted checking of payment proofs, and approve/reject buttons in a Telegram bot',
+            'Tested honesty with three fictional personas over three rounds, and documented every technical decision and its trade-off',
+          ],
+          features: [
+            'Career Profile: enter your details once and reuse them for every CV and cover letter, stored on your own device',
+            'AI CV writing: two to four "action and result" bullets per experience, tailored to the job ad, with matched and missing keywords',
+            'Five A4 templates: one free and four Pro, all with text that ATS software can read, fitted to one page automatically',
+            'CV vs job ad check: a 0–100 score from 60% keyword match and 40% AI-rated relevance, with reasons',
+            'Reliability: layered rate limits (device, IP, whole site) and a fallback chain across AI providers, so free quotas do not break the app',
+          ],
+          challenge:
+            'Making AI helpful without making it dishonest. A prompt alone was not enough: in the first test round the AI added small details such as an industry label and soft skills the user never wrote. I tightened the rules, forced structured output, validated it with Zod, and made the server drop any experience that was not in the input. Missing numbers now become suggestions for the user instead of being filled in by the AI.',
+          impact:
+            'Live at cvpas.my.id, with the CV builder, cover letter, CV check and a portfolio service in one place. In the final test rounds, every number in the generated CVs could be traced back to the user’s input, and all 70 input-validation cases and 41 payment API tests passed.',
+          links: [{ label: 'Visit cvpas.my.id', href: 'https://cvpas.my.id' }],
+          year: 2026,
+          cert: '',
+        },
+        {
+          id: 'cover-letter',
+          title: 'CVPas Cover Letter',
+          badge: 'Live feature',
+          cat: 'AI product feature',
+          color: 'pink',
+          img: '',
+          tags: ['AI writing', 'PDF', 'Pricing', 'UX writing'],
+          short:
+            'A one-page cover letter generator inside CVPas. It writes the letter from the user’s Career Profile and the job ad, in Indonesian or English, without making up facts about the applicant or the company. The PDF matches the CV template, and a short email version is free.',
+          role: 'Solo founder: product, UX and development',
+          team: 'Solo',
+          tools: 'Next.js, Gemini API, React-PDF, Zod, Supabase',
+          problem:
+            'Many job ads ask for a cover letter. Students either copy a generic template or ask an AI tool that invents reasons and achievements. A generic letter does not explain why the candidate fits, and an invented one cannot be defended in an interview.',
+          contribution: [
+            'Scoped the feature: company, position, recipient, job ad, source, language, tone and points to highlight, with a one-page limit of about 250–350 words',
+            'Wrote the AI rules: no invented facts about the company, and a warning when the reason for applying is still generic',
+            'Reused the Career Profile so users never retype their experience, and kept names and contact details out of the AI request',
+            'Set the pricing: free to generate and preview, Rp5,000 per PDF, or Rp12,000 bundled with a Pro CV template, cheaper than the Rp15,000 of buying both separately',
+            'Added a 52-second total deadline for AI calls, to stay within the 60-second serverless limit',
+          ],
+          features: [
+            'Editable letter: the subject, greeting and every paragraph can be changed before download',
+            'Matching letterhead: the PDF uses the same style as the chosen CV template',
+            'Ready to send: a copy-text button and a free short email version',
+            'Saved letters: up to 20 on the device, included in the Career Profile export',
+            'Language and tone: Indonesian or English, formal or warm-formal',
+          ],
+          challenge:
+            'Writing a convincing letter without inventing reasons. AI tends to fill gaps with generic praise for the company. Instead of letting it guess, the AI uses only what is in the profile and the job ad, and flags a generic reason for applying as a suggestion for the user to complete, shown at the top of the editor.',
+          impact:
+            'Live at cvpas.my.id/surat-lamaran as part of CVPas. Letters are written from the same Career Profile as the CV, and the bundle price ties the cover letter to the Pro CV purchase.',
+          links: [{ label: 'Try the cover letter tool', href: 'https://cvpas.my.id/surat-lamaran' }],
+          year: 2026,
+          cert: '',
+        },
+        {
           id: 'rekain',
           title: 'Rekain',
           badge: 'Bronze medal',
@@ -1127,6 +1205,16 @@ const projects = [
       const SHOW_IMAGE_PLACEHOLDERS = false;
 
       const tldr = {
+        cvpas: [
+          'Students know what they did but not how to write it, and many AI tools fix that by inventing skills and numbers.',
+          'Solo founder: product decisions, UX, AI rules, payment flow and development.',
+          'Live at cvpas.my.id. In the final tests, every number in generated CVs traced back to the user’s input.',
+        ],
+        'cover-letter': [
+          'Generic cover letters do not show fit, and AI-written ones often invent reasons and achievements.',
+          'Solo founder: scope, AI rules, pricing and build, reusing the CVPas Career Profile.',
+          'Live at cvpas.my.id/surat-lamaran, with an editable letter, matching PDF and a free email version.',
+        ],
         'ruang-titip': [
           '93.5% of surveyed out-of-town students keep paying full rent for rooms they leave empty during breaks.',
           'Co-founder, CEO & CTO: user research, business model, MVP specification and team leadership.',
@@ -1151,6 +1239,29 @@ const projects = [
 
       /* f: file name, alt: what the image shows (required), cap: caption, wide: spans both columns */
       const media = {
+        cvpas: {
+          cover: { f: 'cover.jpg', alt: 'CVPas template picker with a one-page CV preview for a fictional applicant' },
+          process: [
+            { f: 'wizard.jpg', alt: 'Step 1 of the five-step CV wizard, with a progress bar and a note that personal details are not sent to the AI', cap: 'Step 1 of 5. Personal details stay on the device and are never sent to the AI.' },
+            { f: 'review.jpg', alt: 'Review screen where the user edits the AI-written headline, summary and experience, with an improvement suggestion at the top', cap: 'Review and edit. Missing numbers become suggestions instead of being invented.' },
+          ],
+          features: [
+            { f: 'workspace.jpg', alt: 'CVPas home workspace with profile completeness, four tool cards, and recent CVs and cover letters', cap: 'Workspace: profile completeness, tools and recent documents.', wide: true },
+            { f: 'cv-check.jpg', alt: 'Landing page of the free CV vs job ad check, explaining the four steps', cap: 'Free CV vs job ad check.', wide: true },
+          ],
+          outcome: [
+            { f: 'mobile-template.jpg', alt: 'CVPas on a phone: the CV preview sits above the template list', cap: 'Mobile-first: on phones, the preview sits above the template list.', narrow: true },
+          ],
+        },
+        'cover-letter': {
+          cover: { f: 'cover.jpg', alt: 'Cover letter editor with an improvement suggestion, editable paragraphs and a watermarked PDF preview' },
+          process: [
+            { f: 'landing.jpg', alt: 'Cover letter landing page with the headline, call to action and pricing', cap: 'Pricing is stated up front: free to generate and preview.', wide: true },
+          ],
+          features: [
+            { f: 'mobile-editor.jpg', alt: 'Cover letter editor on a phone, with the download button above a preview of the letter', cap: 'The same editor on a phone. Sample data is fictional.', narrow: true },
+          ],
+        },
         'ruang-titip': {
           cover: { f: 'cover.png', alt: 'The ruangtitip.id landing page before launch' },
           process: [
@@ -1347,6 +1458,8 @@ const metrics = {
   eduvia: ['50+', 'high-fidelity screens across 4 accessibility modes'],
   rekain: ['25% IRR', '3.8-year payback in the financial projection'],
   circufarm: ['394,800 t', 'of coffee husk a year with no market'],
+  cvpas: ['111', 'test cases passed: 70 input checks, 41 payment API tests'],
+  'cover-letter': ['1 page', 'about 250–350 words, from your profile and the job ad'],
 };
 
 const $ = (s) => document.querySelector(s);
@@ -1360,6 +1473,8 @@ const accents = {
   blue:   ['#E4EAFF', '#2A3FD1', '#3D5AFE'],
   green:  ['#D4F4E6', '#0E5E3F', '#0E7A50'],
   purple: ['#E6E0FF', '#4C2FC7', '#5B3FE0'],
+  teal:   ['#D2F1EC', '#0B4F4A', '#0F766E'],
+  pink:   ['#FFE0EC', '#9D174D', '#BE185D'],
 };
 const accVars = (color) => { const [s1, i1, a1] = accents[color] || accents.blue; return `--ts:${s1};--ti:${i1};--acc:${a1}`; };
 const tones = {
@@ -1367,6 +1482,8 @@ const tones = {
   blue:   ['#3D5AFE', '#FFFFFF'],
   green:  ['#D4F4E6', '#0F4A34'],
   purple: ['#E6E0FF', '#33228A'],
+  teal:   ['#D2F1EC', '#0B4F4A'],
+  pink:   ['#FFE0EC', '#831843'],
 };
 
 /* Photo: tries other extensions, then falls back to initials */
@@ -1475,11 +1592,13 @@ const detailStats = {
   eduvia: [['50+', 'high-fidelity screens'], ['4', 'accessibility modes'], ['4.5:1', 'minimum color contrast'], ['863K', 'learners with visual impairments']],
   rekain: [['25%', 'projected IRR'], ['128%', 'projected ROI'], ['3.8 yrs', 'payback period'], ['3', 'user roles in one app']],
   circufarm: [['Rp136M', 'projected NPV'], ['4.17 yrs', 'payback period'], ['394,800 t', 'coffee husk a year'], ['20–30%', 'cheaper than imports']],
+  cvpas: [['5', 'A4 templates, one free'], ['111', 'test cases passed'], ['3', 'AI providers in the fallback chain'], ['0', 'contact details sent to the AI']],
+  'cover-letter': [['1', 'page, about 250–350 words'], ['2', 'languages: Indonesian, English'], ['Rp5,000', 'per PDF, preview free'], ['Free', 'short email version']],
 };
 /* Reusable case study image: figure + caption, lazy-loaded, click to enlarge */
 function figure(id, m) {
   const src = `case-studies/${id}/${m.f}`;
-  return `<figure class="cs-fig${m.wide ? ' wide' : ''}">
+  return `<figure class="cs-fig${m.wide ? ' wide' : ''}${m.narrow ? ' narrow' : ''}">
     <button type="button" class="fig-btn" data-zoom aria-label="Enlarge image: ${esc(m.alt)}">
       <img src="${esc(src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async" data-file="${esc(src)}">
     </button>
