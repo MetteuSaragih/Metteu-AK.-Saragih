@@ -690,6 +690,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .stories>li::before{background:var(--ts,var(--blue-soft));color:var(--ti,var(--blue))}
 .fig-btn:hover{border-color:var(--acc,var(--blue))}
 .cs-fig.narrow{width:min(100%,380px);justify-self:center;grid-column:1/-1;margin-inline:auto}
+.cs-fig.crop .fig-btn img.ok{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.cs-fig.narrow.crop{width:min(100%,260px)}
+.cs-fig.narrow.crop .fig-btn img.ok{aspect-ratio:9/16}
+.cs-gal[style="--cols:1"]>.cs-fig.crop:not(.narrow){width:min(100%,760px);justify-self:center}
+.d-cover .fig-btn img.ok{max-height:640px;object-fit:cover;object-position:top}
 .cs-fig.narrow figcaption{text-align:center}
 </style>
 </head>
@@ -1242,24 +1247,24 @@ const projects = [
         cvpas: {
           cover: { f: 'cover.jpg', alt: 'CVPas template picker with a one-page CV preview for a fictional applicant' },
           process: [
-            { f: 'wizard.jpg', alt: 'Step 1 of the five-step CV wizard, with a progress bar and a note that personal details are not sent to the AI', cap: 'Step 1 of 5. Personal details stay on the device and are never sent to the AI.' },
-            { f: 'review.jpg', alt: 'Review screen where the user edits the AI-written headline, summary and experience, with an improvement suggestion at the top', cap: 'Review and edit. Missing numbers become suggestions instead of being invented.' },
+            { f: 'wizard.jpg', alt: 'Step 1 of the five-step CV wizard, with a progress bar and a note that personal details are not sent to the AI', cap: 'Step 1 of 5. Personal details stay on the device and are never sent to the AI.', crop: true },
+            { f: 'review.jpg', alt: 'Review screen where the user edits the AI-written headline, summary and experience, with an improvement suggestion at the top', cap: 'Review and edit. Missing numbers become suggestions instead of being invented.', crop: true },
           ],
           features: [
-            { f: 'workspace.jpg', alt: 'CVPas home workspace with profile completeness, four tool cards, and recent CVs and cover letters', cap: 'Workspace: profile completeness, tools and recent documents.', wide: true },
-            { f: 'cv-check.jpg', alt: 'Landing page of the free CV vs job ad check, explaining the four steps', cap: 'Free CV vs job ad check.', wide: true },
+            { f: 'workspace.jpg', alt: 'CVPas home workspace with profile completeness, four tool cards, and recent CVs and cover letters', cap: 'Workspace: profile completeness, tools and recent documents.', crop: true },
+            { f: 'cv-check.jpg', alt: 'Landing page of the free CV vs job ad check, explaining the four steps', cap: 'Free CV vs job ad check.', crop: true },
           ],
           outcome: [
-            { f: 'mobile-template.jpg', alt: 'CVPas on a phone: the CV preview sits above the template list', cap: 'Mobile-first: on phones, the preview sits above the template list.', narrow: true },
+            { f: 'mobile-template.jpg', alt: 'CVPas on a phone: the CV preview sits above the template list', cap: 'Mobile-first: on phones, the preview sits above the template list.', narrow: true, crop: true },
           ],
         },
         'cover-letter': {
           cover: { f: 'cover.jpg', alt: 'Cover letter editor with an improvement suggestion, editable paragraphs and a watermarked PDF preview' },
           process: [
-            { f: 'landing.jpg', alt: 'Cover letter landing page with the headline, call to action and pricing', cap: 'Pricing is stated up front: free to generate and preview.', wide: true },
+            { f: 'landing.jpg', alt: 'Cover letter landing page with the headline, call to action and pricing', cap: 'Pricing is stated up front: free to generate and preview.', crop: true },
           ],
           features: [
-            { f: 'mobile-editor.jpg', alt: 'Cover letter editor on a phone, with the download button above a preview of the letter', cap: 'The same editor on a phone. Sample data is fictional.', narrow: true },
+            { f: 'mobile-editor.jpg', alt: 'Cover letter editor on a phone, with the download button above a preview of the letter', cap: 'The same editor on a phone. Sample data is fictional.', narrow: true, crop: true },
           ],
         },
         'ruang-titip': {
@@ -1598,7 +1603,7 @@ const detailStats = {
 /* Reusable case study image: figure + caption, lazy-loaded, click to enlarge */
 function figure(id, m) {
   const src = `case-studies/${id}/${m.f}`;
-  return `<figure class="cs-fig${m.wide ? ' wide' : ''}${m.narrow ? ' narrow' : ''}">
+  return `<figure class="cs-fig${m.wide ? ' wide' : ''}${m.narrow ? ' narrow' : ''}${m.crop ? ' crop' : ''}">
     <button type="button" class="fig-btn" data-zoom aria-label="Enlarge image: ${esc(m.alt)}">
       <img src="${esc(src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async" data-file="${esc(src)}">
     </button>
