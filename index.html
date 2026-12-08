@@ -530,6 +530,50 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
 .outcome h4{margin-bottom:4px}
 .cs-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .d-body > img{border-radius:14px;border:1px solid var(--line)}
+/* ===== case study: TL;DR, images, lightbox, analysis artifacts ===== */
+.tldr{margin-top:32px;background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.tldr-h{display:flex;align-items:center;gap:10px;padding:12px 24px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em}
+.tldr-h::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.tldr dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.tldr dl div{padding:22px 24px}
+.tldr dl div+div{border-left:1px solid var(--line)}
+.tldr dt{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.tldr dd{margin:8px 0 0;font-size:15.5px;line-height:1.55;font-weight:600;color:var(--ink)}
+.d-cover{margin-top:32px}
+.d-cover .fig-btn,.d-cover .img-ph{border-radius:22px}
+.cs-gal{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:20px;margin-top:28px}
+.cs-fig{margin:0;min-width:0}
+.cs-fig.wide{grid-column:1/-1}
+.fig-btn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);cursor:zoom-in;transition:border-color .15s,box-shadow .15s}
+.fig-btn:hover{border-color:var(--blue);box-shadow:0 18px 40px -24px rgba(61,90,254,.45)}
+.fig-btn img{width:100%;height:auto}
+.fig-btn img:not(.ok){aspect-ratio:16/10;background:#EEF1F7}
+.cs-fig figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.img-ph{aspect-ratio:16/10;border:1.5px dashed #B4BDD6;border-radius:18px;background:repeating-linear-gradient(135deg,#EEF1F7 0 14px,#E6EAF2 14px 28px);display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:20px;color:#5A6488}
+.img-ph span{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.img-ph code{font:600 13.5px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:rgba(255,255,255,.75);padding:4px 8px;border-radius:6px;word-break:break-all}
+.lb{width:min(1200px,100% - 24px);max-width:none;max-height:calc(100vh - 24px);padding:0;border-radius:18px;background:#0F1530;color:#fff;overflow:auto}
+.lb img{width:100%;height:auto;max-height:calc(100vh - 110px);object-fit:contain;background:#fff}
+.lb p{padding:14px 20px 18px;font-size:14.5px;line-height:1.5;opacity:.85}
+.lb-x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(15,21,48,.85);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-x:hover{background:var(--blue)}
+.artifacts{margin-top:40px;padding:clamp(22px,3.5vw,36px);border-radius:24px;background:linear-gradient(180deg,var(--blue-soft),#F3F6FF 60%);border:1px solid #CBD6FF}
+.art-head{margin-bottom:8px}
+.art-kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--bg);border:1px solid #CBD6FF;border-radius:999px;padding:4px 10px}
+.art-head h3{margin-top:12px;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.03em}
+.art-head p{margin-top:4px;color:var(--muted);font-size:15.5px}
+.artifacts>h4{margin-top:32px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.artifacts .cs-gal{margin-top:14px}
+.stories{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;counter-reset:us}
+.stories>li{counter-increment:us;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.stories>li::before{content:"US-0" counter(us);display:inline-block;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:2px 8px;margin-bottom:12px}
+.us{font-size:15.5px;line-height:1.6;color:var(--ink)}
+.us b{color:var(--blue)}
+.ac-lbl{display:block;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stories ul{margin-top:8px;padding-left:18px;color:#3E4770;font-size:14.5px;line-height:1.55}
+.stories ul li{margin:6px 0}
+@media (max-width:1000px){.stories{grid-template-columns:1fr}}
+@media (max-width:760px){.tldr dl{grid-template-columns:1fr}.tldr dl div+div{border-left:0;border-top:1px solid var(--line)}.cs-gal{grid-template-columns:1fr}.cs-gal .cs-fig.wide{grid-column:auto}}
 @media (max-width:640px){.cs .facts{grid-template-columns:1fr}.cs .facts div+div{border-left:0;border-top:1px solid var(--line)}.cs .cols{grid-template-columns:1fr}.d-head,.d-body{padding-inline:20px}}
 </style>
 </head>
@@ -817,6 +861,12 @@ dialog::backdrop{background:rgba(18,26,46,.45);backdrop-filter:blur(4px)}
   <div id="pBody"></div>
 </div>
 
+<dialog id="lb" class="lb" aria-label="Image preview">
+  <button type="button" class="lb-x" aria-label="Close image preview"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
+
 <script>
 /* ===================== EDIT YOUR CONTENT HERE =====================
    color: "orange", "blue", "green" or "purple"
@@ -886,7 +936,7 @@ const projects = [
           challenge:
             'Designing one product for four very different needs. We built a persona for each group, then tested the prototype with heuristic evaluation and WCAG 2.1 AA checks. Fixes included 56dp touch targets, text labels on every mode icon, and a progress state while the AI prepares lessons. Field validation with special-needs schools is the next step.',
           impact: '1st place at Code Fest 002, Universitas Sumatera Utara, 2026. Every color pair in the design system meets WCAG AA contrast (4.5:1).',
-          links: [],
+          links: [{ label: 'View Figma design', href: 'https://www.figma.com/design/EjkVkhOOWukojXcmMdQvYl/Lomba-UI-UX?node-id=0-1' }],
           year: 2026,
           cert: '',
         },
@@ -954,6 +1004,134 @@ const projects = [
           cert: '',
         },
       ];
+
+      /* ---------- Case study extras: TL;DR, images, analysis artifacts ----------
+         Images live in case-studies/<project id>/<file>. Export PNGs about 1600px wide.
+         While SHOW_IMAGE_PLACEHOLDERS is true, a missing file shows a grey box with its file name.
+         Set it to false before publishing if some images are still missing: they are then hidden. */
+      const SHOW_IMAGE_PLACEHOLDERS = true;
+
+      const tldr = {
+        'ruang-titip': [
+          '93.5% of surveyed out-of-town students keep paying full rent for rooms they leave empty during breaks.',
+          'Co-founder, CEO & CTO: user research, business model, MVP specification and team leadership.',
+          'Funded by Launchpad FILKOM UB 2026 (Rp7 million). Pre-launch, with launch planned for 2027.',
+        ],
+        eduvia: [
+          'Learners with disabilities are shut out of mainstream learning apps by the interface, not the material.',
+          'CEO and UI/UX lead in a team of two: product scope, design system and 50+ high-fidelity screens.',
+          '1st place in a national UI/UX competition (Code Fest 002, Universitas Sumatera Utara, 2026).',
+        ],
+        rekain: [
+          'Indonesia produces about 280,000 tons of textile waste a year, and there is no single place to buy, rent or repair clothes.',
+          'CTO in a team of four: designed the app experience for buyers, sellers and tailors.',
+          'Bronze medal in a national business plan competition, with a projected 25% IRR.',
+        ],
+        circufarm: [
+          'About 394,800 tons of coffee husk a year has no market, and biochar buyers cannot trace its source.',
+          'CTO & CFO in a team of two: business model, market sizing, financial model and platform specification.',
+          'Top 7 in a business plan competition at FEB Universitas Brawijaya, with a projected NPV of Rp136 million.',
+        ],
+      };
+
+      /* f: file name, alt: what the image shows (required), cap: caption, wide: spans both columns */
+      const media = {
+        'ruang-titip': {
+          cover: { f: 'cover.png', alt: 'The ruangtitip.id landing page before launch' },
+          process: [
+            { f: 'survey-results.png', alt: 'Charts of survey results from 30 out-of-town Universitas Brawijaya students', cap: 'Survey of 30 students: 93.5% pay rent for rooms they leave empty.', wide: true },
+          ],
+          features: [
+            { f: 'customer-app.png', alt: 'Ruang Titip customer app: storage booking by box size and duration with a cost calculator', cap: 'Customer app: booking, pickup option and payment.' },
+            { f: 'admin-dashboard.png', alt: 'Ruang Titip admin dashboard for orders, sealed-box photos and storage locations', cap: 'Admin dashboard: orders, seal photos and rack locations.' },
+          ],
+          outcome: [
+            { f: 'warehouse.jpg', alt: 'The secured Ruang Titip storage hub in Sumbersari, Malang, before launch', cap: 'Secured storage hub, pre-launch.', wide: true },
+          ],
+        },
+        eduvia: {
+          cover: { f: 'cover.png', alt: 'Eduvia mobile app screens shown in a phone mockup' },
+          process: [
+            { f: 'personas.png', alt: 'Four user personas, one for each disability group: visual, hearing, motor and cognitive', cap: 'One persona per disability group.' },
+            { f: 'user-flow.png', alt: 'User flow from choosing an accessibility mode to meeting the AI companion and starting the first lesson', cap: 'User flow from mode selection to the first lesson.' },
+            { f: 'wireframe-to-hifi.png', alt: 'Low-fidelity wireframes placed next to the final high-fidelity screens', cap: 'From wireframe to high fidelity.', wide: true },
+            { f: 'design-system.png', alt: 'Design system with the color palette and contrast ratios, type scale and core components', cap: 'Design system: every color pair meets WCAG AA contrast (4.5:1).', wide: true },
+          ],
+          features: [
+            { f: 'modes-visual.png', alt: 'Visual mode screen with screen reader support and a high-contrast interface', cap: 'Visual mode' },
+            { f: 'modes-auditory.png', alt: 'Auditory mode screen with captions and a lesson transcript', cap: 'Auditory mode' },
+            { f: 'modes-motor.png', alt: 'Motor mode screen with large touch targets and Switch Access support', cap: 'Motor mode' },
+            { f: 'modes-cognitive.png', alt: 'Cognitive mode screen with a dyslexia-friendly font and no animation', cap: 'Cognitive mode' },
+          ],
+          challenge: [
+            { f: 'heuristic-before-after.png', alt: 'Screens before and after the heuristic evaluation, with 56dp touch targets and text labels added to mode icons', cap: 'Fixes from the heuristic evaluation and WCAG 2.1 AA checks.', wide: true },
+          ],
+        },
+        rekain: {
+          cover: { f: 'cover.png', alt: 'Rekain app screens for buying, renting and repairing clothes' },
+          features: [
+            { f: 'buyer-screens.png', alt: 'Rekain buyer screens: preloved shop, outfit rental and tailor booking', cap: 'Buyer' },
+            { f: 'seller-screens.png', alt: 'Rekain seller screens: product listings, stock and promotions', cap: 'Seller' },
+            { f: 'tailor-screens.png', alt: 'Rekain tailor screens: service pricing and incoming repair orders', cap: 'Tailor' },
+          ],
+          cols: 3,
+        },
+        circufarm: {
+          cover: { f: 'cover.png', alt: 'CircuFarm platform overview connecting coffee farmers, pyrolysis operators and corporate ESG buyers' },
+          process: [
+            { f: 'business-model-canvas.png', alt: 'Business Model Canvas for the CircuFarm three-sided platform', cap: 'Business Model Canvas for a three-sided platform.' },
+            { f: 'market-sizing.png', alt: 'TAM, SAM and SOM market sizing for coffee husk in Aceh and Lampung', cap: 'Market sizing: about 92,000 tons a year, 7,360 tons reachable by year 3.' },
+          ],
+        },
+      };
+
+      /* Analysis artifacts for Business / System Analyst roles (Ruang Titip only) */
+      const analysis = {
+        'ruang-titip': {
+          bpmn: [
+            { f: 'bpmn-as-is.png', alt: 'BPMN diagram of the current process, in which students keep paying rent to store their belongings', cap: 'As-is: how students keep their belongings today.' },
+            { f: 'bpmn-to-be.png', alt: 'BPMN diagram of the Ruang Titip process from booking and pickup to sealed storage and return', cap: 'To-be: booking, pickup, sealed storage and return.' },
+          ],
+          /* REVIEW (Metteu): these stories are derived only from the features listed in this case study.
+             Check that the wording and criteria match your real MVP specification before publishing. */
+          stories: [
+            {
+              as: 'an out-of-town student',
+              want: 'to book storage by box size and duration and see the total cost before I pay',
+              so: 'I can compare it with keeping my room for the whole break',
+              ac: [
+                'The total price and the estimated savings update as soon as I change the box size or the duration.',
+                'I cannot continue to checkout until both a box size and a duration are selected.',
+                'I can sign in with my Google account and pay by QRIS or virtual account through Midtrans.',
+              ],
+            },
+            {
+              as: 'a student without a vehicle',
+              want: 'to choose how my boxes reach the storage hub',
+              so: 'I do not have to transport them myself',
+              ac: [
+                'Checkout offers three options: RUTIP packing and pickup, instant courier via Biteship, or self drop-off.',
+                'The courier fee is shown before payment when I choose the instant courier.',
+                'The chosen option appears on the order summary and in the admin dashboard.',
+              ],
+            },
+            {
+              as: 'a customer',
+              want: 'to see a photo of my sealed box once it is stored',
+              so: 'I can trust that my belongings are safe',
+              ac: [
+                'An admin cannot set an order to "In storage" without uploading at least one photo of the sealed box.',
+                'The photo and the time it was taken appear on my order page.',
+                'The order status updates in real time from received to in storage to ready for collection.',
+              ],
+            },
+          ],
+          more: [
+            { f: 'erd.png', alt: 'Entity relationship diagram of the Ruang Titip database', cap: 'Data model behind the customer app and the admin dashboard.' },
+            { f: 'financial-projection.png', alt: 'Five-year financial projection chart showing the break-even point', cap: 'Five-year projection (estimate) with break-even at 61 active users.' },
+          ],
+        },
+      };
 
       const awards = [
         { rank: '1st', title: 'UI/UX Design Competition', field: 'National, UI/UX', desc: 'Code Fest 002, Universitas Sumatera Utara, 2026. Eduvia, an inclusive learning app for students with disabilities.', cert: '', project: 'eduvia' },
@@ -1190,8 +1368,44 @@ const detailStats = {
   rekain: [['25%', 'projected IRR'], ['128%', 'projected ROI'], ['3.8 yrs', 'payback period'], ['3', 'user roles in one app']],
   circufarm: [['Rp136M', 'projected NPV'], ['4.17 yrs', 'payback period'], ['394,800 t', 'coffee husk a year'], ['20–30%', 'cheaper than imports']],
 };
+/* Reusable case study image: figure + caption, lazy-loaded, click to enlarge */
+function figure(id, m) {
+  const src = `case-studies/${id}/${m.f}`;
+  return `<figure class="cs-fig${m.wide ? ' wide' : ''}">
+    <button type="button" class="fig-btn" data-zoom aria-label="Enlarge image: ${esc(m.alt)}">
+      <img src="${esc(src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async" data-file="${esc(src)}">
+    </button>
+    ${m.cap ? `<figcaption>${esc(m.cap)}</figcaption>` : ''}
+  </figure>`;
+}
+function gallery(id, list, cols) {
+  if (!list || !list.length) return '';
+  const n = cols || (list.length > 1 ? 2 : 1);
+  return `<div class="cs-gal" style="--cols:${n}">${list.map((m) => figure(id, m)).join('')}</div>`;
+}
+function artifacts(id) {
+  const a = analysis[id];
+  if (!a) return '';
+  const story = (s) => `<li>
+      <p class="us"><b>As</b> ${esc(s.as)}, <b>I want</b> ${esc(s.want)}, <b>so that</b> ${esc(s.so)}.</p>
+      <span class="ac-lbl">Acceptance criteria</span>
+      <ul>${s.ac.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+    </li>`;
+  return `<div class="artifacts">
+    <div class="art-head"><span class="art-kicker">For analyst roles</span><h3>Analysis artifacts</h3><p>The documents behind the product decisions.</p></div>
+    <h4>Business process, as-is and to-be (BPMN)</h4>
+    ${gallery(id, a.bpmn)}
+    <h4>User stories and acceptance criteria</h4>
+    <ol class="stories">${a.stories.map(story).join('')}</ol>
+    <h4>Data model and financial projection</h4>
+    ${gallery(id, a.more)}
+  </div>`;
+}
+
 function projectPage(i) {
   const p = projects[i];
+  const md = media[p.id] || {};
+  const tl = tldr[p.id];
   const [tb, tc] = tones[p.color] || tones.blue;
   const stats = detailStats[p.id] || [];
   const prev = projects[(i - 1 + projects.length) % projects.length];
@@ -1223,7 +1437,16 @@ function projectPage(i) {
       <div><dt>Tools</dt><dd>${fill(p.tools)}</dd></div>
     </dl>
 
-    ${p.img ? `<figure class="d-shot"><img src="${esc(p.img)}" alt="${esc(p.title)} screens" loading="lazy"></figure>` : ''}
+    ${tl ? `<section class="tldr" aria-label="Summary">
+      <p class="tldr-h">TL;DR</p>
+      <dl>
+        <div><dt>Problem</dt><dd>${esc(tl[0])}</dd></div>
+        <div><dt>My role</dt><dd>${esc(tl[1])}</dd></div>
+        <div><dt>Result</dt><dd>${esc(tl[2])}</dd></div>
+      </dl>
+    </section>` : ''}
+
+    ${md.cover ? `<div class="d-cover">${figure(p.id, md.cover)}</div>` : ''}
 
     <section class="d-sec d-problem">
       ${head('01', 'The problem')}
@@ -1233,11 +1456,14 @@ function projectPage(i) {
     <section class="d-sec">
       ${head('02', 'What I did', 'My part of the work, step by step.')}
       <ol class="d-steps">${p.contribution.map((c) => `<li><p>${fill(c)}</p></li>`).join('')}</ol>
+      ${gallery(p.id, md.process)}
+      ${artifacts(p.id)}
     </section>
 
     <section class="d-sec">
       ${head('03', 'Key features', 'What the product actually does for its users.')}
       <ul class="d-feats">${p.features.map((c) => { const k = c.indexOf(': '); return `<li><p>${k > 0 ? `<b>${fill(c.slice(0, k))}</b>${fill(c.charAt(k + 2).toUpperCase() + c.slice(k + 3))}` : fill(c)}</p></li>`; }).join('')}</ul>
+      ${gallery(p.id, md.features, md.cols)}
     </section>
 
     <section class="d-sec">
@@ -1246,7 +1472,10 @@ function projectPage(i) {
         <div class="d-ch"><span class="d-lbl">The challenge</span><p>${fill(chHead)}.</p></div>
         <div class="d-so"><span class="d-lbl">How we solved it</span><p>${fill(chBody)}</p></div>
       </div>
+      ${gallery(p.id, md.challenge)}
     </section>
+
+    ${md.outcome ? `<div class="d-sec">${gallery(p.id, md.outcome)}</div>` : ''}
 
     <section class="d-out">
       <span class="d-lbl">Outcome</span>
@@ -1293,9 +1522,41 @@ function back() {
   else { history.pushState(null, '', location.pathname + location.search); route(); }
 }
 addEventListener('hashchange', route);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !page.hidden) back(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !page.hidden && !lb.open) back(); });
+
+/* Loaded case study image: drop the reserved 16:10 box */
+document.addEventListener('load', (e) => { if (e.target instanceof HTMLImageElement && e.target.dataset.file) e.target.classList.add('ok'); }, true);
+
+/* Missing case study image: grey placeholder with the file name, or hide it */
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.file) return;
+  const fig = img.closest('figure');
+  if (!SHOW_IMAGE_PLACEHOLDERS) {
+    const gal = fig.parentElement; fig.remove();
+    if (gal && !gal.children.length) gal.remove();
+    return;
+  }
+  const ph = document.createElement('div');
+  ph.className = 'img-ph';
+  ph.setAttribute('role', 'img');
+  ph.setAttribute('aria-label', 'Image coming soon: ' + img.alt);
+  ph.innerHTML = `<span>Image needed</span><code>${esc(img.dataset.file)}</code>`;
+  img.closest('.fig-btn').replaceWith(ph);
+}, true);
+
+/* Lightbox */
+const lb = $('#lb');
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target.closest('.lb-x')) lb.close(); });
 
 document.addEventListener('click', (e) => {
+  const z = e.target.closest('[data-zoom]');
+  if (z) {
+    const img = z.querySelector('img'), cap = z.parentElement.querySelector('figcaption');
+    $('#lbImg').src = img.currentSrc || img.src; $('#lbImg').alt = img.alt;
+    $('#lbCap').textContent = cap ? cap.textContent : img.alt;
+    return lb.showModal();
+  }
   const cs = e.target.closest('[data-case]');
   if (cs) return go('project-' + projects[+cs.dataset.case].id);
   const pj = e.target.closest('[data-project]');
