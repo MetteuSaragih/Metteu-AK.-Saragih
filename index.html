@@ -713,7 +713,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .ruler{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .ruler b{color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .ruler i{display:block;width:112px;height:9px;border-bottom:1px solid #B9C3E3;background:repeating-linear-gradient(90deg,#B9C3E3 0 1px,transparent 1px 8px) left bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,#8E9BC8 0 1px,transparent 1px 40px) left bottom/100% 9px no-repeat}
-.sec.tint{margin-top:120px;padding:96px 0 104px;border-block:1px solid var(--line);background:radial-gradient(circle at 1px 1px,rgba(61,90,254,.16) 1.1px,transparent 1.6px) 0 0/24px 24px,color-mix(in srgb,var(--blue-soft) 45%,var(--page))}
+.sec.tint{margin-top:120px;padding:96px 0 104px;border-block:1px solid var(--line);background:radial-gradient(circle at 1px 1px,rgba(22,32,74,.09) 1.1px,transparent 1.6px) 0 0/24px 24px,#F5F7FC}
 .sec.tint + .sec{padding-top:112px}
 @media (max-width:720px){.sec.tint{margin-top:88px;padding:72px 0 80px}.sec.tint + .sec{padding-top:80px}.ruler i{width:72px}}
 /* Structure pass: capsule nav, accent words, dark band, aligned heads */
@@ -729,20 +729,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media (max-width:720px){.nav{padding-top:10px}.nav .wrap{height:58px;padding:0 8px 0 18px}}
 .sec-head h2 em{font-style:normal;color:var(--blue)}
 @media (min-width:821px){.sec-head p{text-align:right}}
-.sec.dark{margin-top:120px;padding:104px 0 112px;color:#fff;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1.1px,transparent 1.6px) 0 0/24px 24px,var(--ink)}
-.sec.dark + .sec{padding-top:112px}
-.sec.dark .sec-head h2{color:#fff}
-.sec.dark .sec-head h2 em{color:#9DAEFF}
-.sec.dark .sec-head p{color:#AEB7D6}
-.sec.dark .ruler{color:#AEB7D6}
-.sec.dark .ruler b{color:#9DAEFF}
-.sec.dark .ruler i{border-bottom-color:rgba(255,255,255,.3);background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 8px) left bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 40px) left bottom/100% 9px no-repeat}
-.sec.dark .skill{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);border-top:3px solid var(--k)}
-.sec.dark .skill h3{color:#fff}
-.sec.dark .skill h3::before{background:var(--k)}
-.sec.dark .skill li{color:#C9D0EA;border-bottom-color:rgba(255,255,255,.1)}
-.sec.dark .skill:nth-child(1){--k:#9DAEFF}.sec.dark .skill:nth-child(2){--k:#5FD3A0}.sec.dark .skill:nth-child(3){--k:#FF9F7A}.sec.dark .skill:nth-child(4){--k:#C3B5FF}
-@media (max-width:720px){.sec.dark{margin-top:88px;padding:72px 0 80px}.sec.dark + .sec{padding-top:80px}}
+/* Skill groups share the project accent colors */
+#skills .skill{border-top:3px solid var(--k)}
+#skills .skill h3::before{background:var(--k)}
+#skills .skill:nth-child(1){--k:#3D5AFE}#skills .skill:nth-child(2){--k:#0E7A50}#skills .skill:nth-child(3){--k:#C2410C}#skills .skill:nth-child(4){--k:#5B3FE0}
 </style>
 </head>
 <body>
@@ -950,7 +940,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     </div>
   </section>
 
-  <section class="sec dark" id="skills">
+  <section class="sec tint" id="skills">
     <div class="wrap">
       <div class="sec-head"><div><span class="ruler"><b>05</b>Skills<i aria-hidden="true"></i></span><h2>Skills and <em>tools</em></h2></div><p>Grouped by the kind of work they support.</p></div>
       <div class="skills">
@@ -1531,7 +1521,7 @@ const accents = {
 const accVars = (color) => { const [s1, i1, a1] = accents[color] || accents.blue; return `--ts:${s1};--ti:${i1};--acc:${a1}`; };
 const tones = {
   orange: ['#FFE3D6', '#7A2E12'],
-  blue:   ['#3D5AFE', '#FFFFFF'],
+  blue:   ['#E4EAFF', '#1F2F9E'],
   green:  ['#D4F4E6', '#0F4A34'],
   purple: ['#E6E0FF', '#33228A'],
   teal:   ['#D2F1EC', '#0B4F4A'],
