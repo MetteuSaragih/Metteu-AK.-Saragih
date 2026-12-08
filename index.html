@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --page:#F7F9FF; --bg:#FFFFFF; --soft:#F5F8FF; --ink:#16204A; --muted:#5A6488; --line:#DCE4F5;
+  --page:#FFFFFF; --bg:#FFFFFF; --soft:#F5F8FF; --ink:#16204A; --muted:#5A6488; --line:#DCE4F5;
   --blue:#3D5AFE; --blue-ink:#FFFFFF; --blue-soft:#E4EAFF;
   --sun:#FF8A65; --sun-ink:#FFFFFF;
   --todo-bg:#FFF1B3; --todo-ink:#5C4500;
@@ -37,9 +37,9 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px)
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--page);color:var(--ink);font:400 16.5px/1.65 var(--font);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--page)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(circle at 1px 1px,rgba(22,32,74,.17) 1.1px,transparent 1.6px) 0 0/24px 24px;
-  -webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.75) 60%,rgba(0,0,0,.45) 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.75) 60%,rgba(0,0,0,.45) 100%)}
+/* Canvas dots only behind the hero, fading out below it */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 1px 1px,rgba(22,32,74,.16) 1.1px,transparent 1.6px) 0 0/24px 24px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 main,nav,footer{position:relative}
 img{max-width:100%;display:block}
 a{color:inherit}
