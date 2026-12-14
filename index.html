@@ -617,6 +617,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .t-orange{--ts:#FFE3D6;--ti:#9A3412;--acc:#C2410C}
 .t-green{--ts:#D4F4E6;--ti:#0E5E3F;--acc:#0E7A50}
 .t-purple{--ts:#E6E0FF;--ti:#4C2FC7;--acc:#5B3FE0}
+.t-teal{--ts:#D2F1EC;--ti:#0B4F4A;--acc:#0F766E}
+.t-sky{--ts:#DCEFFF;--ti:#0B4A7A;--acc:#0369A1}
 
 /* hero: highlighter on key phrases */
 .hero h1 .hl{background:linear-gradient(transparent 58%,#FFC9B5 58%,#FFC9B5 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0;margin-right:-.06em}
@@ -647,6 +649,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .roles-h{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .roles-h::after{content:"";flex:1;height:1px;background:var(--line)}
 .roles .bring{margin-top:0;gap:14px}
+@media (min-width:901px){.roles .bring{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 .roles .bring li{border-top:4px solid var(--acc);transition:transform .2s,box-shadow .2s}
 .roles .bring li:hover{transform:translateY(-3px);box-shadow:0 22px 40px -28px var(--acc)}
 .roles .bring .ib{width:44px;height:44px;border-radius:12px;background:var(--ts);color:var(--acc);margin-bottom:18px}
@@ -771,9 +774,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="avail"><i aria-hidden="true"></i>Open to internship opportunities</span>
+        <span class="avail"><i aria-hidden="true"></i>Available for internships, Feb – Jun 2027</span>
         <h1>I build products that <span class="hl">real people use</span>, and make the <span class="hl hl-b">numbers work</span>.</h1>
-        <p class="lead">I’m Metteu, an Information Systems student at Universitas Brawijaya. I co-founded <b>Ruang Titip</b>, a funded startup preparing to launch in 2027, and designed <b>Eduvia</b>, which won first place in a national UI/UX competition. I also built <b>CVPas</b>, a live AI tool for CVs and cover letters. I work from user research to financial model to final screen.</p>
+        <p class="lead">I’m Metteu, an Information Systems student at Universitas Brawijaya. I co-founded <b>Ruang Titip</b>, a funded startup preparing to launch in 2027, and designed <b>Eduvia</b>, which won first place in a national UI/UX competition. I also built <b>CVPas</b>, a live AI tool for CVs and cover letters, and I am building a school website with an online exam system for a real school client. I work from requirements and user research to process model, data and final screen.</p>
         <div class="hero-cta">
           <a class="btn" href="https://ruangtitip.id" target="_blank" rel="noopener">See Ruang Titip<svg class="ico"><use href="#i-arrow"/></svg></a>
           <a class="btn line" href="#work">All projects</a>
@@ -803,13 +806,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <li class="t-blue"><strong>1st place</strong><span>National UI/UX design competition</span></li>
       <li class="t-purple"><strong>3rd place</strong><span>CODE International 2024</span></li>
       <li class="t-orange"><strong>Funded</strong><span>Ruang Titip, Launchpad FILKOM UB 2026</span></li>
-      <li class="t-green"><strong>42</strong><span>Students taught in the BPMN lab</span></li>
+      <li class="t-green"><strong>93.5%</strong><span>of surveyed students confirmed the Ruang Titip problem</span></li>
     </ul>
 
     <div class="roles">
       <p class="roles-h">Roles I am applying for</p>
       <ul class="bring" aria-label="Roles I am applying for">
-        <li class="t-blue"><span class="ib"><svg class="ico" aria-hidden="true"><use href="#i-flow"/></svg></span><b>Business / System Analyst</b><span>BPMN taught to 42 students, MVP requirements, market sizing and financial models</span></li>
+        <li class="t-blue"><span class="ib"><svg class="ico" aria-hidden="true"><use href="#i-flow"/></svg></span><b>Business / System Analyst</b><span>BPMN lab assistant, requirements gathering, user stories and acceptance criteria</span></li>
+        <li class="t-teal"><span class="ib"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><b>Functional Consultant (ERP)</b><span>Business processes to system specs: roles, workflows, data rules and user acceptance</span></li>
         <li class="t-orange"><span class="ib"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><b>Product Manager</b><span>Took a startup from research to a funded, launch-ready product</span></li>
         <li class="t-green"><span class="ib"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><b>Product Analyst</b><span>Survey analysis, pricing and break-even modeling behind product decisions</span></li>
         <li class="t-purple"><span class="ib"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg></span><b>UI/UX Designer</b><span>50+ Figma screens, WCAG 2.1 AA</span></li>
@@ -921,7 +925,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
   <section class="sec tint" id="experience">
     <div class="wrap">
-      <div class="sec-head"><div><span class="ruler"><b>03</b>Experience<i aria-hidden="true"></i></span><h2>Experience and <em>leadership</em></h2></div><p>Teaching process modeling to 42 students, campus leadership, and two committees where I was trusted with the money.</p></div>
+      <div class="sec-head"><div><span class="ruler"><b>03</b>Experience<i aria-hidden="true"></i></span><h2>Experience and <em>leadership</em></h2></div><p>Teaching process modeling in the BPMN lab, campus leadership, and two committees where I was trusted with the money.</p></div>
       <div class="xp">
         <div id="xpOrg"></div>
         <aside class="fin">
@@ -945,10 +949,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <div class="sec-head"><div><span class="ruler"><b>05</b>Skills<i aria-hidden="true"></i></span><h2>Skills and <em>tools</em></h2></div><p>Grouped by the kind of work they support.</p></div>
       <div class="skills">
         <!-- Max six per group, each backed by a case study or role. Hidden to restore if needed:
-             Business: Value Proposition Canvas, SWOT. Systems and tech: PHP. Leadership: Agile.
+             Business: Value Proposition Canvas, SWOT. Systems and tech: PHP, User flows, HTML/CSS/JavaScript. Leadership: Agile.
              UI/UX: "Figma" and "Prototyping" were merged into one item. -->
         <div class="skill"><h3>Business</h3><ul><li>Business plans</li><li>Business Model Canvas</li><li>TAM, SAM, SOM</li><li>Financial projections</li><li>Break-even analysis</li><li>Pitching</li></ul></div>
-        <div class="skill"><h3>Systems and tech</h3><ul><li>BPMN</li><li>Bizagi Modeler</li><li>Business process analysis</li><li>MVP requirements</li><li>User flows</li><li>HTML, CSS, JavaScript</li></ul></div>
+        <div class="skill"><h3>Systems and tech</h3><ul><li>BPMN</li><li>Bizagi Modeler</li><li>Business process analysis</li><li>MVP requirements</li><li>Requirements and user stories</li><li>React, TypeScript (working level)</li></ul></div>
         <div class="skill"><h3>UI/UX</h3><ul><li>Figma and prototyping</li><li>User research</li><li>Personas and journey maps</li><li>Design systems</li><li>Heuristic evaluation</li><li>WCAG 2.1 AA</li></ul></div>
         <div class="skill"><h3>Leadership</h3><ul><li>Team leadership</li><li>Teaching and module writing</li><li>Public relations</li><li>Budgeting</li><li>Vendor negotiation</li><li>Financial reporting</li></ul></div>
       </div>
@@ -967,7 +971,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
           </div>
         </div>
         <div class="about-text">
-          <p>At Ruang Titip I went from a 30-person survey and ten interviews to pricing, a five-year projection and an MVP specification, and led a three-person team into a funded incubation program. Designing Eduvia for blind, deaf, motor-impaired and dyslexic learners taught me to listen before drawing a single screen, and it won first place nationally. In 2026 I taught Business Process Modeling to 42 students, so the process and data view underneath a product comes naturally to me. I want to bring that mix of research, numbers and design to a product team.</p>
+          <p>At Ruang Titip I went from a 30-person survey and ten interviews to pricing, a five-year projection and an MVP specification, and led a three-person team into a funded incubation program. Designing Eduvia for blind, deaf, motor-impaired and dyslexic learners taught me to listen before drawing a single screen, and it won first place nationally. As a lab assistant I taught Business Process Modeling in 2026, and I am now turning a school’s real exam process into a working system, so the process and data view underneath a product comes naturally to me. I want to bring that mix of research, numbers and design to a product team.</p>
         </div>
       </div>
     </div>
@@ -992,7 +996,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       <div class="contact">
         <div>
           <h2>Looking for an intern who speaks business and design?</h2>
-          <p class="intro">I am open to internships in UI/UX design, business or system analysis, product management and product analysis. Email me and I will reply within one working day.</p>
+          <p class="intro">I am open to internships as a functional consultant, business or system analyst, product manager or product analyst, and UI/UX designer, from February to June 2027. Email me and I will reply within one working day.</p>
         </div>
         <div class="c-cta">
             <a class="btn sun" href="mailto:metteusaragih@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Email me</a>
@@ -1067,6 +1071,44 @@ const projects = [
           impact:
             'Selected for and funded by Launchpad FILKOM UB 2026 (Rp7 million first tranche). Current status: pre-launch, with launch planned for 2027. The website is online at ruangtitip.id, and a storage hub in Sumbersari is secured for August 2026 to August 2027. Projected year-one target: 150 active users, with break-even at 61 users. Next milestone: launch and validate that target with real customers.',
           links: [{ label: 'Visit ruangtitip.id', href: 'https://ruangtitip.id' }],
+          year: 2026,
+          cert: '',
+        },
+        {
+          id: 'school-platform',
+          title: 'School Website & Online Exam System',
+          badge: 'Client project · In progress',
+          cat: 'Information system · Web app',
+          color: 'sky',
+          img: '',
+          tags: ['Requirements', 'Business process', 'Role-based access', 'React'],
+          short:
+            'A school website and an online exam system for a high school client, which I am building on my own. It covers the public site, new student admission with a selection exam, and school exams for teachers and students. I handled every stage, from gathering requirements to the working build. The school stays anonymous here, and every screenshot uses placeholder data.',
+          role: 'Solo developer: requirements, process design, UX and build',
+          team: 'Solo, with school staff as stakeholders',
+          tools: 'React 19, TypeScript, Vite, Tailwind CSS, React Router, ExcelJS, Safe Exam Browser',
+          problem:
+            'The school had three jobs spread across paper, spreadsheets and chat groups: publishing information, running new student admission, and holding exams. Teachers rewrote questions for every test, results had to be marked by hand, and nobody could see a full picture of who had registered, who had sat which exam and what they scored.',
+          contribution: [
+            'Gathered requirements from school staff and turned their current way of working into processes, roles and rules for the system',
+            'Defined four user roles with their own permissions: Super Admin, Content Admin, Admissions Admin and Teacher',
+            'Mapped the admission flow end to end: online registration, a printable exam card with a QR code, the selection exam and the applicant list',
+            'Designed the teacher flow for school exams: create an exam package for chosen classes and a schedule, add questions, activate it, monitor it, then grade and export',
+            'Wrote validation rules for the Excel question import, so wrong rows are shown in a preview before anything is saved',
+            'Built the front end, and kept all data access in one layer so a backend and database can replace browser storage without rewriting the pages',
+          ],
+          features: [
+            'Five question types: multiple choice, essay, matching, fill-in and drag & drop, each with its own weight. Everything except essays is scored automatically, with partial credit for matching and drag & drop',
+            'Question bank: add questions by hand, import them from an Excel template with a validation preview, or copy them from another exam package',
+            'Exam security: full screen required, the screen blurs when a student leaves the tab, every violation is logged, and the exam is submitted automatically after three. Copy, right-click, print and a second tab are blocked',
+            'Fair exams: shuffled question and answer order, a watermark with the student’s name, a timer that keeps running after a refresh, and optional Safe Exam Browser with a supervisor PIN',
+            'Teacher monitoring: live progress, violations and scores per student, essay grading with automatic recalculation, per-question analysis and CSV export',
+          ],
+          challenge:
+            'Making an exam in the browser hard to cheat on. A browser cannot fully lock a computer, so I layered the rules: full screen, tab and focus checks, a violation log with automatic submission, a name watermark, shuffled order, and Safe Exam Browser for schools that want a locked-down computer. The current build is a front-end prototype, so the next step is a backend that checks logins and answer keys on the server.',
+          impact:
+            'The front end is nearly complete: public site, admission with a selection exam, school exams and a four-role admin panel. Next are the backend and database, then a trial with the school before it goes live.',
+          links: [],
           year: 2026,
           cert: '',
         },
@@ -1247,6 +1289,11 @@ const projects = [
       const SHOW_IMAGE_PLACEHOLDERS = false;
 
       const tldr = {
+        'school-platform': [
+          'A high school ran admission, information and exams across paper, spreadsheets and chat groups.',
+          'Solo developer: requirements with school staff, process and role design, UX and front-end build.',
+          'Front end nearly complete, with four admin roles and five question types. Backend and database are next.',
+        ],
         cvpas: [
           'Students know what they did but not how to write it, and many AI tools fix that by inventing skills and numbers.',
           'Solo founder: product decisions, UX, AI rules, payment flow and development.',
@@ -1281,6 +1328,17 @@ const projects = [
 
       /* f: file name, alt: what the image shows (required), cap: caption, wide: spans both columns */
       const media = {
+        'school-platform': {
+          cover: { f: 'cover.jpg', alt: 'Teacher view of an exam package with its schedule, classes, exam token, activation switches and question list' },
+          process: [
+            { f: 'exam-rules.jpg', alt: 'Student identity check and the exam rules shown before the exam starts', cap: 'Before the exam: identity check and the rules students agree to.' },
+            { f: 'monitoring.jpg', alt: 'Teacher monitoring table with participants, status, progress, scores and violations', cap: 'Teacher monitoring: progress, scores and violations per student.' },
+          ],
+          features: [
+            { f: 'exam-runner.jpg', alt: 'Student exam screen with a multiple choice question, timer, question map and violation counter, with the student name as a watermark', cap: 'Exam screen: timer, question map, violation counter and name watermark.' },
+            { f: 'question-types.jpg', alt: 'A drag and drop question where students move words from a word bank into blanks', cap: 'One of five question types: drag & drop.' },
+          ],
+        },
         cvpas: {
           cover: { f: 'cover.jpg', alt: 'CVPas template picker with a one-page CV preview for a fictional applicant' },
           process: [
@@ -1416,8 +1474,8 @@ const projects = [
             role: 'Lab Assistant, Business Process Modeling',
             org: 'Information Systems, Universitas Brawijaya',
             when: '6 months, 2026',
-            hi: ['42 students', 'Bizagi', 'BPMN'],
-            pts: ['Taught 42 students to read a business process, model it in BPMN and build it in Bizagi Modeler', 'Wrote the lab module the class learned from, ordered from simple flows to gateways, events and swimlanes', 'Designed the quizzes, the midterm and the final lab exam, so I decided what “understanding a process” had to look like on paper', 'Reviewed student models and explained why a diagram that looks right can still describe the wrong process'],
+            hi: ['BPMN', 'Bizagi', 'Lab module'],
+            pts: ['Taught a lab class to read a business process, model it in BPMN and build it in Bizagi Modeler', 'Wrote the lab module the class learned from, ordered from simple flows to gateways, events and swimlanes', 'Designed the quizzes, the midterm and the final lab exam, so I decided what “understanding a process” had to look like on paper', 'Reviewed student models and explained why a diagram that looks right can still describe the wrong process'],
             cert: '',
           },
           {
@@ -1474,7 +1532,7 @@ const projects = [
         fin: [
           {
             role: 'Treasurer, Study Tour',
-            org: 'SMA Santo Thomas 2 Medan, five-day tour to Phuket',
+            org: 'High school study tour, five days in Phuket',
             when: 'Jul 2023 – Jan 2024',
             money: 'Rp300M+',
             amount: 300,
@@ -1483,7 +1541,7 @@ const projects = [
           },
           {
             role: 'Treasurer, Promnite',
-            org: 'SMA Santo Thomas 2 Medan, farewell event',
+            org: 'High school farewell event',
             when: 'Jan – Apr 2024',
             money: 'Rp100M+',
             amount: 100,
@@ -1496,6 +1554,7 @@ const projects = [
 
 /* Headline number shown on each project cover */
 const metrics = {
+  'school-platform': ['5', 'question types, scored automatically except essays'],
   'ruang-titip': ['93.5%', 'of surveyed students pay rent for empty rooms'],
   eduvia: ['50+', 'high-fidelity screens across 4 accessibility modes'],
   rekain: ['25% IRR', '3.8-year payback in the financial projection'],
@@ -1517,6 +1576,7 @@ const accents = {
   purple: ['#E6E0FF', '#4C2FC7', '#5B3FE0'],
   teal:   ['#D2F1EC', '#0B4F4A', '#0F766E'],
   pink:   ['#FFE0EC', '#9D174D', '#BE185D'],
+  sky:    ['#DCEFFF', '#0B4A7A', '#0369A1'],
 };
 const accVars = (color) => { const [s1, i1, a1] = accents[color] || accents.blue; return `--ts:${s1};--ti:${i1};--acc:${a1}`; };
 const tones = {
@@ -1526,6 +1586,7 @@ const tones = {
   purple: ['#E6E0FF', '#33228A'],
   teal:   ['#D2F1EC', '#0B4F4A'],
   pink:   ['#FFE0EC', '#831843'],
+  sky:    ['#DCEFFF', '#0B3B60'],
 };
 
 /* Photo: tries other extensions, then falls back to initials */
@@ -1630,6 +1691,7 @@ const main = $('#top'), navEl = $('#nav'), page = $('#page');
 let savedY = 0, cameFromSite = false;
 
 const detailStats = {
+  'school-platform': [['4', 'admin roles'], ['5', 'question types'], ['3', 'violations before auto-submit'], ['Solo', 'requirements to build']],
   'ruang-titip': [['30', 'students surveyed'], ['10', 'in-depth interviews'], ['Rp5,000', 'per item, per day'], ['61', 'users to break even (projected)']],
   eduvia: [['50+', 'high-fidelity screens'], ['4', 'accessibility modes'], ['4.5:1', 'minimum color contrast'], ['863K', 'learners with visual impairments']],
   rekain: [['25%', 'projected IRR'], ['128%', 'projected ROI'], ['3.8 yrs', 'payback period'], ['3', 'user roles in one app']],
